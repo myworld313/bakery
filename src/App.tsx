@@ -1,8 +1,8 @@
 const STYLES = [
-  { name: 'display',    spec: 'EB Garamond Medium · 64/70 · -2%',   cls: 'font-serif font-medium text-display' },
-  { name: 'heading',    spec: 'EB Garamond Medium · 40/46 · -1%',   cls: 'font-serif font-medium text-heading' },
-  { name: 'subheading', spec: 'EB Garamond Regular · 28/36 · -1%',  cls: 'font-serif text-subheading' },
-  { name: 'title',      spec: 'EB Garamond SemiBold · 24/32 · +3% · caps', cls: 'font-serif font-semibold uppercase text-title' },
+  { name: 'display',    spec: 'EB Garamond ExtraBold · 64/69.76 · -2.5%', cls: 'font-serif font-extrabold text-display' },
+  { name: 'heading',    spec: 'EB Garamond ExtraBold · 40/46 · -1%', cls: 'font-serif font-extrabold text-heading' },
+  { name: 'subheading', spec: 'EB Garamond ExtraBold · 28/36 · -1%', cls: 'font-serif font-extrabold text-subheading' },
+  { name: 'title',      spec: 'EB Garamond ExtraBold · 24/32 · +3% · caps', cls: 'font-serif font-extrabold uppercase text-title' },
   { name: 'body',       spec: 'Karla Regular · 20/30',              cls: 'text-body' },
   { name: 'body-sm',    spec: 'Karla Regular · 18/28',              cls: 'text-body-sm' },
   { name: 'meta',       spec: 'Karla SemiBold · 18/28',             cls: 'font-semibold text-meta' },
@@ -19,7 +19,7 @@ function App() {
     <main className="mx-auto max-w-4xl px-6 py-16">
       <header className="border-b-2 border-border-strong pb-6">
         <p className="font-bold uppercase text-label text-text-muted">Sunday Loaf</p>
-        <h1 className="mt-3 font-serif font-medium text-display">Typography</h1>
+        <h1 className="mt-3 font-serif font-extrabold text-display">Typography</h1>
         <p className="mt-4 text-body-sm text-text-muted">
           EB Garamond for display through title, Karla for body and interface. Every size,
           line height and tracking below comes from the tokens in index.css, which mirror the
@@ -41,7 +41,7 @@ function App() {
 
       <section className="mt-12">
         <p className="font-bold uppercase text-label text-text-muted">Character set</p>
-        <p className="mt-3 font-serif text-subheading">
+        <p className="mt-3 font-serif font-extrabold text-subheading">
           ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
         </p>
         <p className="mt-2 text-body-sm">
