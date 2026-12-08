@@ -33,13 +33,21 @@
      EB Garamond: display, heading, subheading, title.
      Karla: body, body-sm, meta, unit, price, button, label.
      Weights are not tokens — pair the size with the matching utility:
-       title -> font-semibold uppercase   (Figma textCase UPPER; Tailwind can't
-                                           carry text-transform in a --text-* token)
+       every EB Garamond style is ExtraBold -> font-extrabold
+         (display, display-xl, display-caps, heading, subheading, title)
+       title -> font-extrabold uppercase   (Figma textCase UPPER; Tailwind can't
+                                            carry text-transform in a --text-* token)
        meta  -> font-semibold
        price / button / label -> font-bold */
-  --text-display: 4rem;                        /* 64 / 70, -2% */
-  --text-display--line-height: 4.375rem;
-  --text-display--letter-spacing: -0.02em;
+  --text-display-xl: 8.75rem;                  /* 140 / 140, 0 */
+  --text-display-xl--line-height: 8.75rem;
+  --text-display-xl--letter-spacing: 0em;
+  --text-display: 4rem;                        /* 64 / 69.76, -2.5% */
+  --text-display--line-height: 4.36rem;
+  --text-display--letter-spacing: -0.025em;
+  --text-display-caps: 4rem;                   /* 64 / 69.76, +1% — all-caps sibling */
+  --text-display-caps--line-height: 4.36rem;
+  --text-display-caps--letter-spacing: 0.01em;
   --text-heading: 2.5rem;                      /* 40 / 46, -1% */
   --text-heading--line-height: 2.875rem;
   --text-heading--letter-spacing: -0.01em;
