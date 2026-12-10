@@ -1,8 +1,14 @@
+import SiteHeader from './components/SiteHeader'
+import Hero from './components/Hero'
+
 function App() {
   return (
-    <div>
-      Hello, World!
-    </div>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+      </main>
+    </>
   )
 }
 
