@@ -14,6 +14,8 @@
   --color-bakery-cocoa:          #46200F;
   --color-bakery-toffee:         #995F2F;
   --color-bakery-toffee-light:   #D9A26C;
+  --color-bakery-toffee-dark:    #7D4B22;
+  --color-bakery-toffee-pale:    #E8BD92;
   --color-bakery-olive:          #978F66;
   --color-bakery-olive-dark:     #5F5A3A;
   --color-bakery-olive-light:    #B8B08A;
@@ -22,58 +24,69 @@
   --color-green-600: #2A6436;
   --color-green-400: #7CC08A;
   --color-amber-700: #6E4700;
+  --color-amber-400: #E5B454;
   --color-blue-600:  #27578F;
+  --color-blue-400:  #7FB0E8;
 
   /* Fonts — self-hosted via Fontsource.
      Serif carries the headlines; sans handles body, buttons, labels, prices. */
   --font-serif: "EB Garamond Variable", "EB Garamond", Georgia, serif;
   --font-sans: "Karla Variable", "Karla", ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale — mirrors the Figma text styles exactly.
-     EB Garamond: display, heading, subheading, title.
-     Karla: body, body-sm, meta, unit, price, button, label.
+  /* Type scale — mirrors the Figma Typography collection (read from the file, Dec 9).
+     Mobile-first: these are the MOBILE mode values. The Desktop mode values are
+     applied in the media query below the @theme block.
+     EB Garamond: display-xl, display, display-caps, heading, subheading, title.
+     Karla: body-lg, body, caption, meta, unit, price, button, label.
      Weights are not tokens — pair the size with the matching utility:
        every EB Garamond style is ExtraBold -> font-extrabold
-         (display, display-xl, display-caps, heading, subheading, title)
        title -> font-extrabold uppercase   (Figma textCase UPPER; Tailwind can't
                                             carry text-transform in a --text-* token)
        meta  -> font-semibold
-       price / button / label -> font-bold */
-  --text-display-xl: 8.75rem;                  /* 140 / 140, 0 */
-  --text-display-xl--line-height: 8.75rem;
+       price / button / label -> font-bold
+     Letter-spacing is percentage-based, so it scales with size and is NOT
+     re-declared per breakpoint — same as Figma, where tracking is left unbound. */
+     
+  --text-display-xl: 5.5625rem;                /* mobile 89 / 93   · desktop 144 / 151 */
+  --text-display-xl--line-height: 5.8125rem;
   --text-display-xl--letter-spacing: 0em;
-  --text-display: 4rem;                        /* 64 / 69.76, -2.5% */
-  --text-display--line-height: 4.36rem;
+  --text-display: 3.4375rem;                   /* mobile 55 / 58   · desktop 89 / 93 */
+  --text-display--line-height: 3.625rem;
   --text-display--letter-spacing: -0.025em;
-  --text-display-caps: 4rem;                   /* 64 / 69.76, +1% — all-caps sibling */
-  --text-display-caps--line-height: 4.36rem;
+  --text-display-caps: 3.4375rem;              /* mobile 55 / 59   · desktop 89 / 96 */
+  --text-display-caps--line-height: 3.6875rem;
   --text-display-caps--letter-spacing: 0.01em;
-  --text-heading: 2.5rem;                      /* 40 / 46, -1% */
-  --text-heading--line-height: 2.875rem;
+  --text-heading: 2.125rem;                    /* mobile 34 / 38   · desktop 55 / 62 */
+  --text-heading--line-height: 2.375rem;
   --text-heading--letter-spacing: -0.01em;
-  --text-subheading: 1.75rem;                  /* 28 / 36, -1% */
-  --text-subheading--line-height: 2.25rem;
+  --text-subheading: 1.5rem;                   /* mobile 24 / 30   · desktop 34 / 43 */
+  --text-subheading--line-height: 1.875rem;
   --text-subheading--letter-spacing: -0.01em;
-  --text-title: 1.5rem;                        /* 24 / 32, +3%, uppercase */
-  --text-title--line-height: 2rem;
+  --text-title: 1.3125rem;                     /* mobile 21 / 28   · desktop 24 / 32 */
+  --text-title--line-height: 1.75rem;
   --text-title--letter-spacing: 0.03em;
-  /* Karla from here down */
-  --text-body: 1.25rem;                        /* 20 / 30 */
-  --text-body--line-height: 1.875rem;
-  --text-body-sm: 1.125rem;                    /* 18 / 28 */
-  --text-body-sm--line-height: 1.75rem;
-  --text-meta: 1.125rem;                       /* 18 / 28, semibold */
-  --text-meta--line-height: 1.75rem;
+  /* Karla from here down — identical in both modes (16px body floor holds) */
+  --text-body-lg: 1.25rem;                     /* mobile 20 / 30   · desktop 24 / 36 */
+  --text-body-lg--line-height: 1.875rem;
+  --text-price: 1.25rem;                       /* 20 / 26, -1% */
+  --text-price--line-height: 1.625rem;
+  --text-price--letter-spacing: -0.01em;
+  --text-body: 1rem;                           /* 16 / 26 */
+  --text-body--line-height: 1.625rem;
+  --text-meta: 1rem;                           /* 16 / 24, semibold */
+  --text-meta--line-height: 1.5rem;
   --text-unit: 1rem;                           /* 16 / 24 */
   --text-unit--line-height: 1.5rem;
-  --text-price: 1.25rem;                       /* 20 / 28, -1% */
-  --text-price--line-height: 1.75rem;
-  --text-price--letter-spacing: -0.01em;
-  --text-button: 1.25rem;                      /* 20 / 28 */
-  --text-button--line-height: 1.75rem;
+  --text-button: 1rem;                         /* 16 / 20 */
+  --text-button--line-height: 1.25rem;
   --text-label: 0.875rem;                      /* 14 / 20, +8%, uppercase */
   --text-label--line-height: 1.25rem;
   --text-label--letter-spacing: 0.08em;
+  --text-caption: 0.8125rem;                   /* 13 / 20, +1% — captions only.
+                                                  Sits below the 16px body floor on purpose;
+                                                  never use it for card or body copy. */
+  --text-caption--line-height: 1.25rem;
+  --text-caption--letter-spacing: 0.01em;
 
   /* Card spacing — the three-group rhythm from the Figma product card.
      content stacks identity / description / purchase at --spacing-card-group;
@@ -82,12 +95,70 @@
   --spacing-card-pair: 0.75rem;                /* 12 — price row to button */
   --spacing-card-group: 1.125rem;              /* 18 — between the three groups */
   --spacing-card-pad: 1rem;                    /* 16 — card padding, photo to content */
+
+  /* Spacing scale (Figma "Spacing" collection). The number is the pixel value,
+     same as the Figma name: space/16 -> p-space-16, gap-space-24, mt-space-80.
+     Prefixed with "space-" so it never collides with Tailwind's own p-4, p-16 ... */
+  --spacing-space-4:   0.25rem;                /* 4 */
+  --spacing-space-8:   0.5rem;                 /* 8 */
+  --spacing-space-16:  1rem;                   /* 16 */
+  --spacing-space-24:  1.5rem;                 /* 24 */
+  --spacing-space-32:  2rem;                   /* 32 */
+  --spacing-space-48:  3rem;                   /* 48 */
+  --spacing-space-80:  5rem;                   /* 80 */
+  --spacing-space-144: 9rem;                   /* 144 */
+  /* Page grid: px-grid-margin, gap-grid-gutter */
+  --spacing-grid-margin: 2rem;                 /* 32 — grid/margin */
+  --spacing-grid-gutter: 1rem;                 /* 16 — grid/gutter */
+  /* Section spacing (Figma section/*), decided Dec 9: 89 / 55 / 34 */
+  --spacing-section-34: 2.125rem;              /* 34 */
+  --spacing-section-55: 3.4375rem;             /* 55 */
+  --spacing-section-89: 5.5625rem;             /* 89 */
+
+  /* Radius (Figma "Radius" collection): rounded-sm, rounded-md ... rounded-3xl.
+     These replace Tailwind's default radius sizes, so the names mean the Figma values. */
+  --radius-none: 0;                            /* radius/none */
+  --radius-sm:   0.25rem;                      /* 4 */
+  --radius-md:   0.5rem;                       /* 8 */
+  --radius-lg:   1rem;                         /* 16 */
+  --radius-xl:   3rem;                         /* 48 */
+  --radius-2xl:  6rem;                         /* 96 */
+  --radius-3xl:  10rem;                        /* 160 */
+  --radius-full: 62.4375rem;                   /* 999 — radius/full, pills and circles */
+
+  /* Shadows (Figma effect styles shadow/sm, shadow/md, shadow/lg): shadow-sm, shadow-md, shadow-lg.
+     Tinted with chocolate-deep (#2E1408) instead of black so they sit warm on the cream page. */
+  --shadow-sm: 0 0.0625rem 0.125rem rgb(46 20 8 / 0.06), 0 0.125rem 0.375rem rgb(46 20 8 / 0.06);   /* 0 1 2, 0 2 6 */
+  --shadow-md: 0 0.25rem 0.5rem rgb(46 20 8 / 0.08), 0 0.5rem 1.5rem rgb(46 20 8 / 0.08);          /* 0 4 8, 0 8 24 */
+  --shadow-lg: 0 0.75rem 1.5rem rgb(46 20 8 / 0.10), 0 1.5rem 3rem rgb(46 20 8 / 0.12);            /* 0 12 24, 0 24 48 */
 }
 
-@theme inline {
-  /* Semantic tokens — use these in components (Figma "Semantic" collection, Light mode) */
-  --color-background:    var(--color-bakery-wheat);
-  --color-surface:       var(--color-bakery-cream);
+/* Desktop mode of the Figma Typography collection (VariableCollectionId:13:33).
+   Only the seven styles above the 16px body floor change; everything at 16 and
+   below holds across both modes, so it is not repeated here. */
+@media (min-width: 48rem) {
+  :root {
+    --text-display-xl: 9rem;                   /* 144 / 151 */
+    --text-display-xl--line-height: 9.4375rem;
+    --text-display: 5.5625rem;                 /* 89 / 93 */
+    --text-display--line-height: 5.8125rem;
+    --text-display-caps: 5.5625rem;            /* 89 / 96 */
+    --text-display-caps--line-height: 6rem;
+    --text-heading: 3.4375rem;                 /* 55 / 62 */
+    --text-heading--line-height: 3.875rem;
+    --text-subheading: 2.125rem;               /* 34 / 43 */
+    --text-subheading--line-height: 2.6875rem;
+    --text-title: 1.5rem;                      /* 24 / 32 */
+    --text-title--line-height: 2rem;
+    --text-body-lg: 1.5rem;                    /* 24 / 36 */
+    --text-body-lg--line-height: 2.25rem;
+  }
+}
+
+@theme {
+  /* Semantic tokens: use these in components (Figma "Semantic" collection, Light mode). */
+  --color-background:    var(--color-bakery-cream);
+  --color-surface:       var(--color-bakery-wheat);
   --color-text:          var(--color-bakery-chocolate);
   --color-text-muted:    var(--color-bakery-olive-dark);
   --color-border:        var(--color-bakery-wheat-deep);
@@ -96,44 +167,37 @@
   --color-primary-hover: var(--color-bakery-cocoa);
   --color-on-primary:    var(--color-bakery-cream);
   --color-accent:        var(--color-bakery-toffee);
+  --color-accent-hover:  var(--color-bakery-toffee-dark);
   --color-on-accent:     var(--color-bakery-cream);
+  --color-disabled:      var(--color-bakery-wheat-deep);
+  --color-on-disabled:   var(--color-bakery-olive-dark);
+  --color-focus-ring:    var(--color-blue-600);
   --color-error:         var(--color-red-600);
   --color-success:       var(--color-green-600);
   --color-warning:       var(--color-amber-700);
   --color-info:          var(--color-blue-600);
 }
 
-/* Dark mode — the Figma "Dark" mode of the Semantic collection */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-background:    var(--color-bakery-chocolate-deep);
-    --color-surface:       var(--color-bakery-cocoa);
-    --color-text:          var(--color-bakery-wheat);
-    --color-text-muted:    var(--color-bakery-olive-light);
-    --color-border:        var(--color-bakery-chocolate);
-    --color-border-strong: var(--color-bakery-olive);
-    --color-primary:       var(--color-bakery-wheat);
-    --color-primary-hover: var(--color-bakery-cream);
-    --color-on-primary:    var(--color-bakery-chocolate-deep);
-    --color-accent:        var(--color-bakery-toffee-light);
-    --color-on-accent:     var(--color-bakery-chocolate-deep);
-    --color-error:         var(--color-red-400);
-    --color-success:       var(--color-green-400);
-    color-scheme: dark;
-  }
-}
-
 @layer base {
+  /* The header is sticky: in-page links stop below its 64 height */
+  html {
+    scroll-padding-top: 4rem;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-sans);
   }
-}
 
-@layer base {
   /* Headlines take the serif; everything else inherits Karla from body. */
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
+  }
+
+  /* One keyboard focus style for every link and button (color/focus-ring) */
+  :focus-visible {
+    outline: 0.125rem solid var(--color-focus-ring);
+    outline-offset: 0.125rem;
   }
 }
