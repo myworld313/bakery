@@ -7,7 +7,7 @@ const LINKS = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export default function SiteHeader() {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
