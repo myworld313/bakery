@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/eb-garamond'
 import '@fontsource-variable/karla'
 import './index.css'
-import AppRoutes from './routes/routes.tsx'
+import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppRoutes />
+    <App />
   </StrictMode>,
 )

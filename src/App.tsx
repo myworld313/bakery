@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import Layout from '../layout/Layout'
-import Home from '../pages/Home'
+import Layout from './layout/Layout'
+import Home from './pages/Home'
 
-function AppRoutes() {
+function App() {
   return (
     <BrowserRouter>
       <Routes>
@@ -14,4 +14,4 @@ function AppRoutes() {
   )
 }
 
-export default AppRoutes
+export default App
