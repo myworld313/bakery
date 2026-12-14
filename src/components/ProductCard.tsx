@@ -6,7 +6,8 @@ export type Product = {
   description: string
   price: string
   unit: string
-  rating: string
+  /** Leave out when there's no real rating, so the badge hides. */
+  rating?: string
   image: string
   alt: string
   category: Category
@@ -24,11 +25,13 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-[5/4] overflow-hidden rounded-md">
         <img src={image} alt={alt} className={`size-full object-cover ${imagePosition ?? ''}`} />
         {soldOut && <div aria-hidden="true" className="absolute inset-0 bg-surface/50" />}
-        <p className="absolute top-space-16 right-space-16 rounded-full bg-surface px-space-8 py-space-4 text-label font-bold">
-          <span aria-hidden="true">★ </span>
-          <span className="sr-only">Rated </span>
-          {rating}
-        </p>
+        {rating && (
+          <p className="absolute top-space-16 right-space-16 rounded-full bg-surface px-space-8 py-space-4 text-label font-bold">
+            <span aria-hidden="true">★ </span>
+            <span className="sr-only">Rated </span>
+            {rating}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-space-8">

@@ -1,14 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ProductCard, { type Category, type Product } from './ProductCard'
+import { supabase } from '../lib/supabase'
 import croissantIcon from '../assets/icon-croissant.svg'
 import loafIcon from '../assets/icon-loaf.svg'
 import cupcakeIcon from '../assets/icon-cupcake.svg'
-import croissant from '../assets/product-croissant.jpg'
-import sourdough from '../assets/product-sourdough.jpg'
-import rye from '../assets/product-rye.jpg'
-import bun from '../assets/product-bun.jpg'
-import baguette from '../assets/product-baguette.jpg'
-import muffin from '../assets/product-muffin.jpg'
+
+// Every product photo in src/assets, looked up by file name (the database stores only the name)
+const photos = import.meta.glob<string>('../assets/product-*.jpg', { eager: true, import: 'default' })
+
+// Crops that match Figma. A design detail, so it lives in code, not the database.
+const crops: Record<string, string> = {
+  'product-croissant.jpg': 'object-[50%_73%]',
+  'product-sourdough.jpg': 'object-[50%_65%]',
+}
 
 const categories: { id: Category; label: string; icon: string }[] = [
   { id: 'pastries', label: 'Pastries', icon: croissantIcon },
@@ -16,81 +20,74 @@ const categories: { id: Category; label: string; icon: string }[] = [
   { id: 'sweets', label: 'Sweets', icon: cupcakeIcon },
 ]
 
-const products: Product[] = [
-  {
-    name: 'Butter croissant',
-    meta: 'Ready by 7:00 am · Single',
-    description: 'Laminated by hand with French butter, baked fresh every morning.',
-    price: '$4.25',
-    unit: 'each',
-    rating: '4.9',
-    image: croissant,
-    alt: 'Golden croissants on a baking tray',
-    imagePosition: 'object-[50%_73%]',
-    category: 'pastries',
-  },
-  {
-    name: 'Country sourdough',
-    meta: 'Ready by 8:30 am · Serves 6',
-    description: 'Two-day cold ferment, crackling crust and an airy, open crumb.',
-    price: '$9.00',
-    unit: 'loaf',
-    rating: '4.9',
-    image: sourdough,
-    alt: 'A round sourdough loaf on a linen cloth',
-    imagePosition: 'object-[50%_65%]',
-    category: 'breads',
-    soldOut: true,
-  },
-  {
-    name: 'Seeded rye',
-    meta: 'Ready by 9:00 am · Serves 8',
-    description: 'Dark rye with caraway and flax, proofed overnight for a nutty taste.',
-    price: '$10.00',
-    unit: 'loaf',
-    rating: '4.9',
-    image: rye,
-    alt: 'Two floured rye loaves',
-    category: 'breads',
-  },
-  {
-    name: 'Cinnamon morning bun',
-    meta: 'Ready by 7:30 am · Single',
-    description: 'Laminated dough rolled with cinnamon sugar and finished with a thin vanilla glaze.',
-    price: '$5.50',
-    unit: 'each',
-    rating: '4.9',
-    image: bun,
-    alt: 'Glazed morning buns, close up',
-    category: 'pastries',
-  },
-  {
-    name: 'Classic baguette',
-    meta: 'Ready by 6:30 am · Single',
-    description: 'A long overnight rise gives it a thin crackling crust and an open, chewy crumb.',
-    price: '$4.00',
-    unit: 'each',
-    rating: '4.9',
-    image: baguette,
-    alt: 'Three baguettes on a wooden board',
-    category: 'breads',
-  },
-  {
-    name: 'Blueberry muffin',
-    meta: 'Ready by 8:00 am · Single',
-    description: 'Folded full of wild blueberries and finished with a light demerara sugar crust.',
-    price: '$3.75',
-    unit: 'each',
-    rating: '4.9',
-    image: muffin,
-    alt: 'Blueberry muffins with fresh blueberries',
-    category: 'sweets',
-  },
-]
+const isCategory = (value: string): value is Category => categories.some((c) => c.id === value)
+
+// 425 → "$4.25"
+const formatPrice = (cents: number) => `$${(cents / 100).toFixed(2)}`
+
+// "07:30:00" → "7:30 am"
+function formatTime(time: string) {
+  const [h, m] = time.split(':').map(Number)
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`
+}
 
 export default function Featured() {
   // null = show everything. Clicking the selected tab again clears the filter.
   const [category, setCategory] = useState<Category | null>(null)
+  const [products, setProducts] = useState<(Product & { id: number })[]>([])
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+
+  useEffect(() => {
+    // If the component goes away before Supabase answers, ignore the late answer
+    let ignore = false
+
+    async function load() {
+      const { data, error } = await supabase
+        .from('products')
+        .select('id, name, description, category, price_cents, unit, ready_by, serves, rating, image_path, image_alt, sold_out')
+        .eq('is_published', true)
+        .order('sort_order')
+
+      if (ignore) return
+      if (error) {
+        setStatus('error')
+        return
+      }
+
+      setProducts(
+        // Skip any row whose category has no tab
+        data.flatMap((row) =>
+          isCategory(row.category)
+            ? [
+                {
+                  id: row.id,
+                  name: row.name,
+                  meta: [row.ready_by && `Ready by ${formatTime(row.ready_by)}`, row.serves]
+                    .filter(Boolean)
+                    .join(' · '),
+                  description: row.description,
+                  price: formatPrice(row.price_cents),
+                  unit: row.unit,
+                  rating: row.rating?.toFixed(1),
+                  image: row.image_path ? (photos[`../assets/${row.image_path}`] ?? '') : '',
+                  alt: row.image_alt,
+                  imagePosition: row.image_path ? crops[row.image_path] : undefined,
+                  category: row.category,
+                  soldOut: row.sold_out,
+                },
+              ]
+            : [],
+        ),
+      )
+      setStatus('ready')
+    }
+
+    void load()
+    return () => {
+      ignore = true
+    }
+  }, [])
+
   const shown = category ? products.filter((p) => p.category === category) : products
 
   return (
@@ -120,10 +117,21 @@ export default function Featured() {
         ))}
       </div>
 
+      {status === 'loading' && (
+        <p role="status" className="mt-space-32 text-center text-body">
+          Loading today’s bakes…
+        </p>
+      )}
+      {status === 'error' && (
+        <p role="alert" className="mt-space-32 text-center text-body">
+          We couldn’t load the menu right now. Please refresh the page.
+        </p>
+      )}
+
       {/* Phone 1 column, tablet 2, desktop 3 */}
       <div className="mt-space-32 md:mt-space-48 grid gap-space-24 md:grid-cols-2 lg:gap-space-32 lg:mt-space-80 lg:grid-cols-3">
         {shown.map((p) => (
-          <ProductCard key={p.name} product={p} />
+          <ProductCard key={p.id} product={p} />
         ))}
       </div>
     </section>
