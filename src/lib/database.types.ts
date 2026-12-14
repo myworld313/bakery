@@ -33,6 +33,98 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          id: number
+          order_id: string
+          product_id: number
+          product_name: string
+          quantity: number
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          order_id: string
+          product_id: number
+          product_name: string
+          quantity: number
+          unit_price_cents: number
+        }
+        Update: {
+          id?: never
+          order_id?: string
+          product_id?: number
+          product_name?: string
+          quantity?: number
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          customer_email: string | null
+          customer_name: string
+          customer_phone: string | null
+          id: string
+          notes: string | null
+          paid_at: string | null
+          payment_status: string
+          pickup_at: string
+          status: string
+          stripe_checkout_session_id: string | null
+          stripe_payment_intent_id: string | null
+          total_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_email?: string | null
+          customer_name: string
+          customer_phone?: string | null
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_status?: string
+          pickup_at: string
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_payment_intent_id?: string | null
+          total_cents: number
+        }
+        Update: {
+          created_at?: string
+          customer_email?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          id?: string
+          notes?: string | null
+          paid_at?: string | null
+          payment_status?: string
+          pickup_at?: string
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_payment_intent_id?: string | null
+          total_cents?: number
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: string
@@ -93,7 +185,30 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_order_summary: {
+        Args: { checkout_session_id: string }
+        Returns: {
+          items: Json
+          payment_status: string
+          pickup_at: string
+          status: string
+          total_cents: number
+        }[]
+      }
+      place_order: {
+        Args: {
+          customer_email?: string
+          customer_name: string
+          customer_phone?: string
+          items: Json
+          notes?: string
+          pickup_at: string
+        }
+        Returns: {
+          order_id: string
+          total_cents: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ProductCard, { type Category, type Product } from './ProductCard'
 import { supabase } from '../lib/supabase'
+import { useCart } from '../cart/cart'
 import croissantIcon from '../assets/icon-croissant.svg'
 import loafIcon from '../assets/icon-loaf.svg'
 import cupcakeIcon from '../assets/icon-cupcake.svg'
@@ -34,7 +35,8 @@ function formatTime(time: string) {
 export default function Featured() {
   // null = show everything. Clicking the selected tab again clears the filter.
   const [category, setCategory] = useState<Category | null>(null)
-  const [products, setProducts] = useState<(Product & { id: number })[]>([])
+  const [products, setProducts] = useState<(Product & { id: number; priceCents: number })[]>([])
+  const { add } = useCart()
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
   useEffect(() => {
@@ -67,6 +69,7 @@ export default function Featured() {
                     .join(' · '),
                   description: row.description,
                   price: formatPrice(row.price_cents),
+                  priceCents: row.price_cents,
                   unit: row.unit,
                   rating: row.rating?.toFixed(1),
                   image: row.image_path ? (photos[`../assets/${row.image_path}`] ?? '') : '',
@@ -92,7 +95,7 @@ export default function Featured() {
 
   return (
     <section
-      aria-labelledby="featured-heading"
+      id="menu" aria-labelledby="featured-heading"
       className="px-(--page-x)"
     >
       <h2 id="featured-heading" className="text-center text-heading font-extrabold text-balance uppercase">
@@ -131,7 +134,11 @@ export default function Featured() {
       {/* Phone 1 column, tablet 2, desktop 3 */}
       <div className="mt-space-32 md:mt-space-48 grid gap-space-24 md:grid-cols-2 lg:gap-space-32 lg:mt-space-80 lg:grid-cols-3">
         {shown.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            onAdd={() => add({ id: p.id, name: p.name, priceCents: p.priceCents, image: p.image })}
+          />
         ))}
       </div>
     </section>

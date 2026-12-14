@@ -16,7 +16,7 @@ export type Product = {
   soldOut?: boolean
 }
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, onAdd }: { product: Product; onAdd: () => void }) {
   const { name, meta, description, price, unit, rating, image, alt, imagePosition, soldOut } = product
 
   return (
@@ -49,6 +49,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <button
           type="button"
           disabled={soldOut}
+          onClick={onAdd}
           className="mt-space-8 h-13 rounded-md bg-primary px-space-24 text-price font-bold text-on-primary uppercase hover:bg-primary-hover disabled:text-border disabled:hover:bg-primary"
         >
           {soldOut ? 'Sold out' : 'Add'}

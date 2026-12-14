@@ -212,9 +212,9 @@
     }
   }
 
-  /* The header is sticky: in-page links stop below its 64 height */
+  /* The header is sticky: in-page links stop below the mobile and desktop headers */
   html {
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 5.125rem;
   }
 
   body {
@@ -232,5 +232,57 @@
   :focus-visible {
     outline: 0.125rem solid var(--color-focus-ring);
     outline-offset: 0.125rem;
+  }
+}
+
+@layer base {
+  button:enabled {
+    cursor: pointer;
+  }
+
+  html:has(.cart-drawer[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button, a, button > span {
+      transition: background-color 160ms ease, color 160ms ease, scale 120ms ease;
+    }
+
+    button:enabled:active, a.rounded-md:active, a.rounded-full:active {
+      scale: 0.98;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the dialog in the top layer until the exit transition finishes. */
+  .cart-drawer {
+    translate: 100% 0;
+    transition: translate 240ms cubic-bezier(.22, .8, .32, 1),
+      display 240ms allow-discrete, overlay 240ms allow-discrete;
+  }
+
+  .cart-drawer::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease, display 240ms allow-discrete, overlay 240ms allow-discrete;
+  }
+
+  .cart-drawer[open] {
+    translate: 0 0;
+  }
+
+  .cart-drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .cart-drawer[open] {
+      translate: 100% 0;
+    }
+
+    .cart-drawer[open]::backdrop {
+      opacity: 0;
+    }
   }
 }
