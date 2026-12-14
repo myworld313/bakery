@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/logo.svg'
 import closeIcon from '../assets/icon-close.svg'
+import { useCart } from '../cart/cart'
 
 const LINKS = [
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
-export default function SiteHeader() {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const path = window.location.pathname
+  const cart = useCart()
 
   // Shadow only after the page scrolls
   useEffect(() => {
@@ -70,21 +71,20 @@ export default function SiteHeader() {
   return (
     <header ref={headerRef} className="sticky top-0 z-20">
       <div
-        className={`flex items-center justify-between gap-space-16 border-b border-border bg-background px-space-24 py-space-16 md:h-16 md:gap-space-32 md:px-grid-margin md:py-0 ${isScrolled ? 'shadow-sm' : ''}`}
+        className={`flex items-center justify-between gap-space-8 min-[420px]:gap-space-16 border-b border-border bg-background px-(--page-x) py-space-16 md:h-16 md:gap-space-32 md:py-0 ${isScrolled ? 'shadow-sm' : ''}`}
       >
-        <a href="/" className="flex items-center gap-space-8">
-          <img src={logo} alt="" className="size-8" />
-          <span className="font-serif text-[1.5rem] leading-[1.875rem] font-extrabold">Sunday Loaf</span>
+        <a href="/" className="flex shrink-0 items-center gap-space-8 max-[390px]:gap-1">
+          <img src={logo} alt="" className="size-8 max-[390px]:size-6" />
+          <span className="font-serif text-[1.5rem] max-[390px]:text-xl leading-[1.875rem] font-extrabold whitespace-nowrap">Sunday Loaf</span>
         </a>
 
         {/* Tablet and desktop: links in the bar */}
-        <nav aria-label="Main" className="hidden md:flex md:items-center md:gap-space-32">
+        <nav aria-label="Main" className="hidden md:ml-auto md:flex md:items-center md:gap-space-32">
           <ul className="flex items-center gap-space-24">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  aria-current={path === link.href ? 'page' : undefined}
                   className="text-button font-bold decoration-2 underline-offset-[6px] hover:underline hover:decoration-accent aria-[current=page]:underline aria-[current=page]:decoration-text"
                 >
                   {link.label}
@@ -93,18 +93,31 @@ export default function SiteHeader() {
             ))}
           </ul>
           <a
-            href="/contact"
+            href="/#menu"
             className="inline-flex h-10 items-center rounded-md border border-primary px-space-16 text-button font-bold text-primary hover:bg-primary hover:text-on-primary"
           >
             Order pickup
           </a>
         </nav>
 
+        {/* Cart: every screen size */}
+        <button
+          type="button"
+          onClick={cart.open}
+          aria-label={`Cart, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
+          className="ml-auto inline-flex h-10 max-[420px]:px-2 max-[390px]:gap-1 items-center gap-space-8 rounded-md bg-primary px-space-16 text-button font-bold text-on-primary hover:bg-primary-hover md:ml-0"
+        >
+          Cart
+          <span aria-hidden="true" className="min-w-6 rounded-full bg-background px-space-4 text-center text-label text-text">
+            {cart.count}
+          </span>
+        </button>
+
         {/* Mobile: menu button */}
         <button
           ref={toggleRef}
           type="button"
-          className="flex size-12 items-center justify-center md:hidden"
+          className="flex size-12 shrink-0 items-center justify-center md:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
