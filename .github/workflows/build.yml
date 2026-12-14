@@ -26,5 +26,7 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Lint
         run: npm run lint
+      - name: Run regression tests
+        run: npm test
       - name: Type check and build
         run: npm run build
