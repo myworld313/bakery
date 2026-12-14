@@ -56,8 +56,8 @@
   --text-display-caps: 3.4375rem;              /* mobile 55 / 59   · desktop 89 / 96 */
   --text-display-caps--line-height: 3.6875rem;
   --text-display-caps--letter-spacing: 0.01em;
-  --text-heading: 2.125rem;                    /* mobile 34 / 38   · desktop 55 / 62 */
-  --text-heading--line-height: 2.375rem;
+  --text-heading: 2.125rem;                    /* mobile 34 / 36   · desktop 55 / 58 */
+  --text-heading--line-height: 2.25rem;
   --text-heading--letter-spacing: -0.01em;
   --text-subheading: 1.5rem;                   /* mobile 24 / 30   · desktop 34 / 43 */
   --text-subheading--line-height: 1.875rem;
@@ -131,6 +131,15 @@
   --shadow-sm: 0 0.0625rem 0.125rem rgb(46 20 8 / 0.06), 0 0.125rem 0.375rem rgb(46 20 8 / 0.06);   /* 0 1 2, 0 2 6 */
   --shadow-md: 0 0.25rem 0.5rem rgb(46 20 8 / 0.08), 0 0.5rem 1.5rem rgb(46 20 8 / 0.08);          /* 0 4 8, 0 8 24 */
   --shadow-lg: 0 0.75rem 1.5rem rgb(46 20 8 / 0.10), 0 1.5rem 3rem rgb(46 20 8 / 0.12);            /* 0 12 24, 0 24 48 */
+
+  /* Animation: animate-marquee. The track holds two copies of its content,
+     so sliding left by half its width loops without a jump. */
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Desktop mode of the Figma Typography collection (VariableCollectionId:13:33).
@@ -144,8 +153,8 @@
     --text-display--line-height: 5.8125rem;
     --text-display-caps: 5.5625rem;            /* 89 / 96 */
     --text-display-caps--line-height: 6rem;
-    --text-heading: 3.4375rem;                 /* 55 / 62 */
-    --text-heading--line-height: 3.875rem;
+    --text-heading: 3.4375rem;                 /* 55 / 58 */
+    --text-heading--line-height: 3.625rem;
     --text-subheading: 2.125rem;               /* 34 / 43 */
     --text-subheading--line-height: 2.6875rem;
     --text-title: 1.5rem;                      /* 24 / 32 */
@@ -179,6 +188,30 @@
 }
 
 @layer base {
+  /* Page rhythm: the one knob for spacing between sections and the page's side margins.
+     --section-gap: space between home-page sections (main's gap), phone 55 · tablet 89 · desktop 144.
+     --page-x: side padding, phone 24 · tablet+ 32; from 1440 up it grows so content stays 1376 (86rem) wide. */
+  :root {
+    --section-gap: var(--spacing-section-55);
+    --page-x: var(--spacing-space-24);
+  }
+  @media (width >= 48rem) {
+    :root {
+      --section-gap: var(--spacing-section-89);
+      --page-x: var(--spacing-grid-margin);
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --section-gap: var(--spacing-space-144);
+    }
+  }
+  @media (width >= 90rem) {
+    :root {
+      --page-x: max(var(--spacing-grid-margin), calc((100% - 86rem) / 2));
+    }
+  }
+
   /* The header is sticky: in-page links stop below its 64 height */
   html {
     scroll-padding-top: 4rem;

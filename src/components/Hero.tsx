@@ -3,11 +3,11 @@ import sunrise from '../assets/sunrise.svg'
 
 export default function Hero() {
   return (
-    <section className="px-space-24 pt-space-8 pb-section-34 md:px-grid-margin md:pt-space-16 md:pb-section-55 lg:h-[calc(100dvh-4rem)] lg:p-0">
-      {/* Desktop: two equal halves, one screen tall; the photo fills the right half edge to edge. Mobile and tablet: stacked. */}
-      <div className="lg:grid lg:h-full lg:grid-cols-2">
+    <section className="px-(--page-x) pt-space-8 md:pt-space-16 lg:pt-space-32">
+      {/* Desktop: two equal columns with a 48 gutter; the copy sits centered, the sun lines up with the bottom of the square photo. Mobile and tablet: stacked. */}
+      <div className="lg:grid lg:grid-cols-2 lg:gap-x-space-48">
         {/* Text column. On desktop the sun sits at its bottom, under the button. */}
-        <div className="flex flex-col gap-space-24 md:gap-space-32 lg:px-grid-margin lg:pt-space-24">
+        <div className="flex flex-col gap-space-24 md:gap-space-32">
           {/* Heading + paragraph: as wide as the heading's longest line ("goods every day") */}
           <div className="flex flex-col gap-4.5 md:w-fit md:gap-space-24 lg:mt-auto">
             <div className="flex flex-col gap-3 md:gap-space-16 lg:gap-3">
@@ -46,7 +46,7 @@ export default function Hero() {
         <img
           src={heroImage}
           alt="Seeded and floured loaves of bread with ears of wheat on a dark table"
-          className="aspect-[4/3] w-full rounded-lg object-cover md:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-0 lg:rounded-none"
+          className="aspect-[4/3] w-full rounded-lg object-cover md:aspect-[16/9] lg:aspect-square lg:max-h-[calc(100dvh-8rem)]"
         />
       </div>
     </section>

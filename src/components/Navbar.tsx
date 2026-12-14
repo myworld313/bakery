@@ -70,7 +70,7 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className="sticky top-0 z-20">
       <div
-        className={`flex items-center justify-between gap-space-16 border-b border-border bg-background px-space-24 py-space-16 md:h-16 md:gap-space-32 md:px-grid-margin md:py-0 ${isScrolled ? 'shadow-sm' : ''}`}
+        className={`flex items-center justify-between gap-space-16 border-b border-border bg-background px-(--page-x) py-space-16 md:h-16 md:gap-space-32 md:py-0 ${isScrolled ? 'shadow-sm' : ''}`}
       >
         <a href="/" className="flex items-center gap-space-8">
           <img src={logo} alt="" className="size-8" />
