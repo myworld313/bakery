@@ -8,7 +8,8 @@ export type Product = {
   unit: string
   /** Leave out when there's no real rating, so the badge hides. */
   rating?: string
-  image: string
+  /** null when there's no photo: the card shows a plain placeholder instead. */
+  image: string | null
   alt: string
   category: Category
   /** Optional object-position class, to match the Figma crop. */
@@ -23,7 +24,13 @@ export default function ProductCard({ product, onAdd }: { product: Product; onAd
     <article className="flex flex-col gap-space-16 rounded-lg bg-border p-space-16 shadow-md">
       {/* Photo with the rating pill in the top-right corner */}
       <div className="relative aspect-[5/4] overflow-hidden rounded-md">
-        <img src={image} alt={alt} className={`size-full object-cover ${imagePosition ?? ''}`} />
+        {image ? (
+          <img src={image} alt={alt} className={`size-full object-cover ${imagePosition ?? ''}`} />
+        ) : (
+          <div className="flex size-full items-center justify-center bg-surface text-label font-bold text-text-muted uppercase">
+            Photo coming soon
+          </div>
+        )}
         {soldOut && <div aria-hidden="true" className="absolute inset-0 bg-surface/50" />}
         {rating && (
           <p className="absolute top-space-16 right-space-16 rounded-full bg-surface px-space-8 py-space-4 text-label font-bold">

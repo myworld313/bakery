@@ -107,7 +107,11 @@ export default function CartDrawer() {
               <ul className="flex-1 overflow-y-auto px-space-24 max-[360px]:px-4">
                 {items.map((item) => (
                   <li key={item.id} className="flex items-start gap-space-16 border-b border-border py-space-24 max-[360px]:gap-3">
-                    <img src={item.image} alt="" className="size-20 shrink-0 rounded-lg object-cover max-[360px]:size-16" />
+                    {item.image ? (
+                      <img src={item.image} alt="" className="size-20 shrink-0 rounded-lg object-cover max-[360px]:size-16" />
+                    ) : (
+                      <div aria-hidden="true" className="size-20 shrink-0 rounded-lg bg-surface max-[360px]:size-16" />
+                    )}
                     <div className="flex min-w-0 flex-1 flex-col gap-3">
                       <p className="flex justify-between gap-space-8 font-bold leading-tight">
                         <span className="wrap-anywhere">{item.name}</span>

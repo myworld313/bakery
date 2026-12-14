@@ -1,11 +1,15 @@
-import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { useCart, type CartItem } from '../cart/cart'
 import { startCheckout } from '../cart/checkout'
-import { pickupIso, tampaTime } from '../cart/pickup'
+import { earliestPickup, pickupIso, tampaTime } from '../cart/pickup'
 import { saveCart } from '../cart/storage'
 import { verifyCart } from '../cart/verify'
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`
+
+function pickupWindow(now: number) {
+  return { min: earliestPickup(now), max: tampaTime(now + 14 * 24 * 60 * 60_000) }
+}
 
 export default function CheckoutForm({ onBack, onChanged }: {
   onBack: () => void
@@ -18,14 +22,29 @@ export default function CheckoutForm({ onBack, onChanged }: {
   const [message, setMessage] = useState('')
 
   // Same window the database enforces: 1 hour to 14 days from now (+5 min of slack for filling the form).
-  // Worked out once when the form opens, not on every render.
-  const [{ min, max }] = useState(() => {
-    const now = Date.now()
-    return {
-      min: tampaTime(now + 65 * 60_000),
-      max: tampaTime(now + 14 * 24 * 60 * 60_000),
+  const [{ min, max }, setWindow] = useState(() => pickupWindow(Date.now()))
+  // null = the customer hasn't picked a time, so the field follows the earliest one
+  const [pickup, setPickup] = useState<string | null>(null)
+
+  // Keep the window current while the form sits open, so the default never goes stale.
+  // A time the customer picked stays put; the submit check below still guards it.
+  useEffect(() => {
+    const timer = setInterval(() => setWindow(pickupWindow(Date.now())), 30_000)
+    return () => clearInterval(timer)
+  }, [])
+
+  // Back from Stripe: browsers that restore this page from the back-forward cache keep the
+  // "Opening payment…" state, so reset it. A normal reload starts idle anyway.
+  useEffect(() => {
+    function onPageShow(e: PageTransitionEvent) {
+      if (!e.persisted) return
+      request.current = null
+      setStatus('idle')
+      setWindow(pickupWindow(Date.now()))
     }
-  })
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -63,7 +82,10 @@ export default function CheckoutForm({ onBack, onChanged }: {
         notes: text('notes'),
       }, signal)
       if (signal.aborted) return
-      saveCart(items, url)
+      // Without the saved session we couldn't clear the cart after payment, so stop here.
+      if (!saveCart(items, url)) {
+        throw new Error('Your browser wouldn’t save your order, so we can’t open payment. Turn off private browsing or allow site data, then try again.')
+      }
       window.location.assign(url) // off to Stripe
     } catch (err) {
       if (signal.aborted) return
@@ -97,7 +119,16 @@ export default function CheckoutForm({ onBack, onChanged }: {
       </label>
       <label className="flex flex-col gap-space-4 font-bold">
         Pickup time (Tampa, Eastern time)
-        <input name="pickup" type="datetime-local" required min={min} max={max} defaultValue={min} className={field} />
+        <input
+          name="pickup"
+          type="datetime-local"
+          required
+          min={min}
+          max={max}
+          value={pickup ?? min}
+          onChange={(e) => setPickup(e.target.value)}
+          className={field}
+        />
       </label>
       <label className="flex flex-col gap-space-4 font-bold">
         <span>

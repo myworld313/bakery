@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { completePurchase, loadCart, refreshItems, saveCart } from '../src/cart/storage.ts'
-import { pickupIso, tampaTime } from '../src/cart/pickup.ts'
+import { earliestPickup, pickupIso, tampaTime } from '../src/cart/pickup.ts'
 
 const loaf = { id: 1, name: 'Loaf', qty: 2, priceCents: 400, image: 'loaf.jpg' }
 
@@ -33,6 +33,21 @@ test('storage denial does not break cart use', t => {
   localStorage.getItem = localStorage.setItem = () => { throw new Error('blocked') }
   assert.deepEqual(loadCart().items, [])
   assert.doesNotThrow(() => saveCart([loaf]))
+  assert.equal(saveCart([loaf]), false)
+})
+
+test('saveCart reports whether the write stuck', t => {
+  storage(t)
+  assert.equal(saveCart([loaf], 'https://checkout.stripe.com/c/pay/cs_test_ok'), true)
+  assert.equal(loadCart().session, 'cs_test_ok')
+})
+
+test('a paid session whose cart cannot be cleared is not reported as complete', t => {
+  storage(t)
+  saveCart([loaf], 'https://checkout.stripe.com/c/pay/cs_test_stuck')
+  localStorage.setItem = () => { throw new Error('blocked') }
+  assert.equal(completePurchase('cs_test_stuck'), false)
+  assert.deepEqual(loadCart().items, [loaf])
 })
 
 test('only the matching payment clears the cart, once', t => {
@@ -77,4 +92,16 @@ test('Tampa pickup times round-trip in winter and summer', () => {
 test('rejects missing spring hour and picks first occurrence of repeated fall hour', () => {
   assert.throws(() => pickupIso('2026-03-08T02:30'))
   assert.equal(pickupIso('2026-11-01T01:30'), '2026-11-01T05:30:00.000Z')
+})
+
+test('earliest pickup survives the repeated fall hour', () => {
+  for (const now of ['2027-11-07T05:30:00Z', '2027-11-07T04:50:00Z', '2026-11-01T05:10:00Z',
+    '2026-01-10T12:00:30Z', '2026-03-08T06:30:00Z']) {
+    const ms = Date.parse(now)
+    const lead = Date.parse(pickupIso(earliestPickup(ms))) - ms
+    assert.ok(lead >= 64 * 60_000 && lead <= 125 * 60_000, `${now}: ${lead / 60_000} min`)
+  }
+  // 01:35 would round-trip to the first (EDT) 01:35, only 5 minutes away
+  assert.equal(earliestPickup(Date.parse('2027-11-07T05:30:00Z')), '2027-11-07T02:00')
+  assert.equal(earliestPickup(Date.parse('2026-07-10T12:00:00Z')), '2026-07-10T09:05')
 })

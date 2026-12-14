@@ -72,7 +72,8 @@ export default function Featured() {
                   priceCents: row.price_cents,
                   unit: row.unit,
                   rating: row.rating?.toFixed(1),
-                  image: row.image_path ? (photos[`../assets/${row.image_path}`] ?? '') : '',
+                  // null when there's no photo (or the file is missing), so the card shows a placeholder
+                  image: (row.image_path && photos[`../assets/${row.image_path}`]) || null,
                   alt: row.image_alt,
                   imagePosition: row.image_path ? crops[row.image_path] : undefined,
                   category: row.category,
@@ -137,7 +138,7 @@ export default function Featured() {
           <ProductCard
             key={p.id}
             product={p}
-            onAdd={() => add({ id: p.id, name: p.name, priceCents: p.priceCents, image: p.image })}
+            onAdd={() => add({ id: p.id, name: p.name, priceCents: p.priceCents, image: p.image ?? '' })}
           />
         ))}
       </div>

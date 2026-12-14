@@ -20,3 +20,14 @@ export function pickupIso(value: string) {
   }
   throw new Error('Choose a valid Tampa pickup time. The clocks may change that day.')
 }
+
+// Earliest pickup to offer: 65 minutes out (+5 min of slack for filling the form).
+// On the fall-back night a wall time like 01:35 happens twice and pickupIso picks the
+// first one, which can be too soon. Step forward a minute at a time until it round-trips
+// to a time that is still at least 64 minutes away (the picker drops the seconds).
+export function earliestPickup(now: number) {
+  for (let ms = now + 65 * 60_000; ; ms += 60_000) {
+    const wall = tampaTime(ms)
+    if (Date.parse(pickupIso(wall)) >= now + 64 * 60_000) return wall
+  }
+}

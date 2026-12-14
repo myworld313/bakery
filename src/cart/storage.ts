@@ -26,20 +26,24 @@ export function loadCart(): SavedCart {
   return { items: [] }
 }
 
-export function saveCart(items: CartItem[], checkoutUrl?: string) {
+// Returns false when the browser would not save it (blocked or full storage).
+export function saveCart(items: CartItem[], checkoutUrl?: string): boolean {
   // Hosted Stripe checkout links include the session in the path, before the fragment.
   const session = checkoutUrl && new URL(checkoutUrl).pathname.split('/').find(part => part.startsWith('cs_'))
   try {
     localStorage.setItem(KEY, JSON.stringify({ items, session }))
+    return true
   } catch {
-    // The in-memory cart still works when storage is blocked or full.
+    // Cart edits ignore this: the in-memory cart still works when storage is blocked or full.
+    // Checkout must not, or the cart can't be cleared after payment.
+    return false
   }
 }
 
 export function completePurchase(session: string) {
   if (loadCart().session !== session) return false
-  saveCart([])
-  return true
+  // If the clear didn't stick, a reload would bring the paid items back, so don't report success.
+  return saveCart([])
 }
 
 export function refreshItems(items: CartItem[], products: {
