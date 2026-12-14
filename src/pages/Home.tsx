@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import Hero from '../components/Hero'
 import StarBand from '../components/StarBand'
 import Story from '../components/Story'
@@ -12,6 +14,11 @@ import Faq from '../components/Faq'
 import Cta from '../components/Cta'
 
 function Home() {
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
+
   return (
     // Sections are spaced by <main>'s gap (--section-gap in index.css).
     // The two wrappers keep related pieces closer than a full section gap.

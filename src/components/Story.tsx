@@ -2,7 +2,7 @@ import storyImage from '../assets/story-counter.jpg'
 
 export default function Story() {
   return (
-    <section className="px-(--page-x)">
+    <section id="about" className="px-(--page-x)">
       {/* Phone/tablet: heading, photo, text stacked.
           Desktop (1280+): photo left (4 parts), heading + text right (3 parts). */}
       <div className="grid gap-space-24 rounded-lg bg-surface p-space-16 md:p-space-24 xl:grid-cols-[4fr_3fr] xl:gap-x-space-48 xl:gap-y-space-32 xl:p-space-32">

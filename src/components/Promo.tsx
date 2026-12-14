@@ -47,7 +47,7 @@ export default function Promo() {
             className={`aspect-[4/3] w-full rounded-lg object-cover lg:aspect-[2/1] ${o.imagePosition}`}
           />
           <a
-            href="/contact"
+            href="/#menu"
             className="flex h-13 w-full items-center justify-center gap-space-8 rounded-full bg-primary px-space-24 text-button font-bold text-on-primary hover:bg-primary-hover"
           >
             Shop now <span aria-hidden="true">→</span>

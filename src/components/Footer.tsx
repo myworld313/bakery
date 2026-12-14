@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="flex flex-col gap-space-48 bg-primary px-(--page-x) py-section-55 text-on-primary lg:py-section-89">
       {/* Phone and tablet: stacked, centered. Desktop: social | newsletter | contact (Figma 3 : 6 : 3). */}
-      <div className="grid gap-space-48 lg:grid-cols-[3fr_6fr_3fr] lg:gap-space-16">
+      <div className="grid grid-cols-1 gap-space-48 lg:grid-cols-[3fr_6fr_3fr] lg:gap-space-16">
         {/* Desktop: pinned to the top, then 59 down so the 34px icons center on the email field (its center is 76 down), like Figma */}
         <ul aria-label="Sunday Loaf on social media" className="flex items-center justify-center gap-space-24 lg:self-start lg:pt-[3.6875rem]">
           {socials.map((s) => (
@@ -38,7 +38,7 @@ export default function Footer() {
           <label htmlFor="newsletter-email" className="text-body">
             Subscribe to our newsletter
           </label>
-          <div className="flex w-full max-w-[36rem] items-center rounded-full bg-background py-space-8 pr-space-8 pl-space-24 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-surface">
+          <div className="flex w-full max-w-[36rem] items-center rounded-full bg-background py-space-8 pr-space-8 pl-space-24 max-[390px]:pl-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-surface">
             <input
               id="newsletter-email"
               type="email"
@@ -46,7 +46,7 @@ export default function Footer() {
               placeholder="Email address"
               className="min-w-0 flex-1 bg-transparent text-body text-text placeholder:text-text-muted focus:outline-none"
             />
-            <button type="submit" className="h-13 shrink-0 rounded-full bg-accent px-space-24 text-button font-bold text-on-primary hover:bg-accent-hover">
+            <button type="submit" className="h-13 shrink-0 rounded-full bg-accent px-space-24 max-[390px]:px-3 text-button font-bold text-on-primary hover:bg-accent-hover">
               Subscribe
             </button>
           </div>
@@ -56,7 +56,7 @@ export default function Footer() {
         </form>
 
         {/* Sample details from Figma: replace with the real ones before launch */}
-        <address className="flex flex-col items-center gap-space-24 not-italic lg:items-end">
+        <address id="contact" className="flex flex-col items-center gap-space-24 not-italic lg:items-end">
           <p className="text-label font-bold">Contact</p>
           <div className="flex flex-col items-center text-price font-bold lg:items-end">
             <a href="tel:+18135550142" className="hover:underline">(813) 555-0142</a>

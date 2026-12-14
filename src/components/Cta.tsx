@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import coffeeCake from '../assets/cta-coffee-cake.jpg'
 import rays from '../assets/cta-rays.svg'
 import sun from '../assets/cta-sun.svg'
@@ -27,17 +26,16 @@ export default function Cta() {
             <img src={sun} alt="" className="relative block max-w-none" />
           </div>
 
-          <h2 className="relative font-serif text-display-caps font-extrabold text-on-primary uppercase">
+          <h2 className="relative font-serif text-display-caps max-[390px]:text-[length:12vw] max-[390px]:leading-tight font-extrabold text-on-primary uppercase">
             Come by while it’s warm
           </h2>
-          {/* TODO: point at a map link once the bakery address is set */}
-          <Link
-            to="/contact"
+          <a
+            href="/#contact"
             className="relative flex h-13 items-center gap-space-8 rounded-md bg-surface px-space-24 text-price font-bold text-primary"
           >
-            Get directions
+            Contact us
             <span aria-hidden="true">→</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>
