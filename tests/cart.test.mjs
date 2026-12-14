@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { completePurchase, loadCart, refreshItems, saveCart } from '../src/cart/storage.ts'
 import { earliestPickup, pickupIso, tampaTime } from '../src/cart/pickup.ts'
+import { isStripeCheckoutUrl } from '../src/cart/stripe.ts'
 
 const loaf = { id: 1, name: 'Loaf', qty: 2, priceCents: 400, image: 'loaf.jpg' }
 
@@ -104,4 +105,14 @@ test('earliest pickup survives the repeated fall hour', () => {
   // 01:35 would round-trip to the first (EDT) 01:35, only 5 minutes away
   assert.equal(earliestPickup(Date.parse('2027-11-07T05:30:00Z')), '2027-11-07T02:00')
   assert.equal(earliestPickup(Date.parse('2026-07-10T12:00:00Z')), '2026-07-10T09:05')
+})
+
+test('only the Stripe hosted checkout counts as a payment link', () => {
+  assert.equal(isStripeCheckoutUrl('https://checkout.stripe.com/c/pay/cs_test_ok#fragment'), true)
+  for (const url of ['http://checkout.stripe.com/c/pay/cs_test_ok',
+    'https://checkout.stripe.com.evil.example/c/pay/cs_test_ok',
+    'https://evil.example/?next=https://checkout.stripe.com',
+    'javascript:alert(1)', 'not a link', '']) {
+    assert.equal(isStripeCheckoutUrl(url), false, url)
+  }
 })

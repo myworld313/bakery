@@ -1,6 +1,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import type { CartItem } from './cart'
+import { isStripeCheckoutUrl } from './stripe'
 
 export type CheckoutDetails = {
   customer_name: string
@@ -24,6 +25,6 @@ export async function startCheckout(items: CartItem[], details: CheckoutDetails,
     }
     throw new Error('We couldn’t reach the bakery. Check your connection and try again.')
   }
-  if (!data?.url) throw new Error('Could not place the order')
+  if (!data?.url || !isStripeCheckoutUrl(data.url)) throw new Error('Could not place the order')
   return data.url
 }
