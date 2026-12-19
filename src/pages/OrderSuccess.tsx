@@ -16,6 +16,8 @@ const money = (cents: number) => `$${(cents / 100).toFixed(2)}`
 // The database types items as generic JSON and payment_status as a plain string,
 // so we narrow them to the shapes the Supabase session documented.
 async function getOrderSummary(sessionId: string) {
+  // No database settings: report a failed lookup so the page offers a retry instead of crashing
+  if (!supabase) return { data: null, error: new Error('Supabase is not configured') }
   const { data, error } = await supabase
     .rpc('get_order_summary', { checkout_session_id: sessionId })
     .maybeSingle()

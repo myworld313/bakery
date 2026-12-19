@@ -13,6 +13,7 @@ export type CheckoutDetails = {
 
 // Sends ids + quantities only; the server looks up prices. Returns Stripe's payment page URL.
 export async function startCheckout(items: CartItem[], details: CheckoutDetails, signal: AbortSignal): Promise<string> {
+  if (!supabase) throw new Error('We couldn’t reach the bakery. Check your connection and try again.')
   const { data, error } = await supabase.functions.invoke<{ url: string; order_id: string }>('create-checkout', {
     signal,
     body: { ...details, items: items.map((i) => ({ product_id: i.id, quantity: i.qty })) },

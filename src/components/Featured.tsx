@@ -44,6 +44,10 @@ export default function Featured() {
     let ignore = false
 
     async function load() {
+      if (!supabase) {
+        setStatus('error')
+        return
+      }
       const { data, error } = await supabase
         .from('products')
         .select('id, name, description, category, price_cents, unit, ready_by, serves, rating, image_path, image_alt, sold_out')
